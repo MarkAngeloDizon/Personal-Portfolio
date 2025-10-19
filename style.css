@@ -1,0 +1,320 @@
+/* style.css
+   Tailwind already provides the base utility classes.
+   This file contains custom utility classes, glassmorphism, animations,
+   dark/light helpers, responsive adjustments and a few small overrides.
+*/
+
+/* ---------- Base resets & variables ---------- */
+:root{
+  --glass-bg: rgba(255,255,255,0.55);
+  --glass-border: rgba(255,255,255,0.6);
+  --glass-blur: 10px;
+  --accent-1: #3b82f6; /* blue-500 */
+  --accent-2: #8b5cf6; /* purple-500 */
+  --accent-3: #06b6d4; /* teal-ish */
+  --text-dark: #0f172a;
+  --muted: #6b7280;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+/* Dark theme variables (switched by `.dark` on <html> or <body>) */
+.dark {
+  --glass-bg: rgba(17,24,39,0.45);
+  --glass-border: rgba(255,255,255,0.06);
+  --text-dark: #e6eef8;
+  --muted: #9ca3af;
+}
+
+/* ---------- Glass panels ---------- */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* small glass button style */
+.glass-button {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* rounded tags */
+.glass-tag {
+  display: inline-block;
+  padding: .25rem .5rem;
+  border-radius: .5rem;
+  font-size: .75rem;
+  line-height: 1;
+}
+
+/* iOS-style toggle (for places not controlled by Alpine) */
+.ios-toggle {
+  position: relative;
+}
+.ios-toggle .toggle-dot {
+  transition: transform .18s cubic-bezier(.2,.9,.2,1);
+  box-shadow: 0 1px 2px rgba(16,24,40,.08);
+}
+
+/* ---------- Floating shapes (hero) ---------- */
+.floating-shapes .shape {
+  position: absolute;
+  filter: blur(20px);
+  opacity: .25;
+  animation: float 10s ease-in-out infinite;
+  border-radius: 18%;
+}
+.shape-1 { width: 420px; height: 420px; left:-10%; top:-10%; background: linear-gradient(135deg,#60a5fa, #7c3aed); animation-delay: -2s; }
+.shape-2 { width: 360px; height: 360px; right:-8%; top:10%; background: linear-gradient(135deg,#34d399,#60a5fa); animation-delay: -5s; transform: rotate(20deg); }
+.shape-3 { width: 240px; height: 240px; left:10%; bottom:-6%; background: linear-gradient(135deg,#fb7185,#f97316); animation-delay: -3s; }
+.shape-4 { width: 160px; height: 160px; right:20%; bottom:10%; background: linear-gradient(135deg,#a78bfa,#60a5fa); animation-delay: -7s; }
+
+/* ---------- Animations ---------- */
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-18px) rotate(8deg) scale(1.03); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes glow {
+  to { box-shadow: 0 0 20px rgba(99,102,241,0.35); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* small helpers */
+.fade-in { animation: fadeIn .45s ease-out both; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.slide-up { animation: slideUp .45s cubic-bezier(.2,.9,.2,1) both; }
+.glow { animation: glow 2s infinite alternate; }
+
+/* ---------- Skill sliders ---------- */
+.ios-slider { height: 12px; display:block; }
+.slider-track { border-radius:9999px; overflow:hidden; }
+.slider-fill { height:100%; border-radius:9999px; transition: width .9s cubic-bezier(.2,.9,.2,1); }
+
+/* progress colors: using gradients inline in HTML for variety */
+
+/* ---------- Certificate thumbnails overlay ---------- */
+.group-thumb .overlay { position:absolute; inset:0; background:rgba(0,0,0,0); transition: all .25s; display:flex; align-items:center; justify-content:center; }
+.aspect-w-3.aspect-h-4 { position:relative; }
+.aspect-w-3 .overlay i { transform: scale(.9); opacity:0; transition: all .2s; }
+
+/* on hover */
+.group-thumb:hover .overlay { background: rgba(0,0,0,0.2); }
+.group-thumb:hover .overlay i { opacity:1; transform: scale(1); }
+
+/* ---------- Certificate modal images ---------- */
+#certificateImages img {
+  max-width: 100%;
+  height: auto;
+  display:block;
+  border-radius: .75rem;
+  object-fit: cover;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 768px) {
+  .glass-panel { padding: 1rem !important; }
+  .floating-shapes .shape { display:none; }
+}
+
+/* ---------- Modals centering tweak for small devices ---------- */
+@media (max-height: 600px) {
+  .fixed.inset-0 .min-h-screen { align-items:flex-start; padding-top: 2rem; }
+}
+
+/* ---------- Buttons & interaction touches ---------- */
+button:focus { outline: none; box-shadow: 0 0 0 4px rgba(99,102,241,0.08); border-radius: .75rem; }
+
+/* hover subtle transform helpers */
+.hover-scale { transition: transform .25s ease; }
+.hover-scale:hover { transform: translateY(-4px) scale(1.02); }
+
+/* ---------- small accessibility & utility ---------- */
+.sr-only {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px,1px,1px,1px);
+  white-space: nowrap;
+}
+
+/* ---------- Footer small print ---------- */
+footer p { font-size: .95rem; color: var(--muted); }
+
+/* ---------- Smooth scroll behavior (JS also enables) ---------- */
+html { scroll-behavior: smooth; }
+
+/* ---------- Tiny helper for hidden elements toggled by JS ---------- */
+.is-hidden { display: none !important; }
+/* style.css
+   Tailwind already provides the base utility classes.
+   This file contains custom utility classes, glassmorphism, animations,
+   dark/light helpers, responsive adjustments and a few small overrides.
+*/
+
+/* ---------- Base resets & variables ---------- */
+:root{
+  --glass-bg: rgba(255,255,255,0.55);
+  --glass-border: rgba(255,255,255,0.6);
+  --glass-blur: 10px;
+  --accent-1: #3b82f6; /* blue-500 */
+  --accent-2: #8b5cf6; /* purple-500 */
+  --accent-3: #06b6d4; /* teal-ish */
+  --text-dark: #0f172a;
+  --muted: #6b7280;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+/* Dark theme variables (switched by `.dark` on <html> or <body>) */
+.dark {
+  --glass-bg: rgba(17,24,39,0.45);
+  --glass-border: rgba(255,255,255,0.06);
+  --text-dark: #e6eef8;
+  --muted: #9ca3af;
+}
+
+/* ---------- Glass panels ---------- */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* small glass button style */
+.glass-button {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* rounded tags */
+.glass-tag {
+  display: inline-block;
+  padding: .25rem .5rem;
+  border-radius: .5rem;
+  font-size: .75rem;
+  line-height: 1;
+}
+
+/* iOS-style toggle (for places not controlled by Alpine) */
+.ios-toggle {
+  position: relative;
+}
+.ios-toggle .toggle-dot {
+  transition: transform .18s cubic-bezier(.2,.9,.2,1);
+  box-shadow: 0 1px 2px rgba(16,24,40,.08);
+}
+
+/* ---------- Floating shapes (hero) ---------- */
+.floating-shapes .shape {
+  position: absolute;
+  filter: blur(20px);
+  opacity: .25;
+  animation: float 10s ease-in-out infinite;
+  border-radius: 18%;
+}
+.shape-1 { width: 420px; height: 420px; left:-10%; top:-10%; background: linear-gradient(135deg,#60a5fa, #7c3aed); animation-delay: -2s; }
+.shape-2 { width: 360px; height: 360px; right:-8%; top:10%; background: linear-gradient(135deg,#34d399,#60a5fa); animation-delay: -5s; transform: rotate(20deg); }
+.shape-3 { width: 240px; height: 240px; left:10%; bottom:-6%; background: linear-gradient(135deg,#fb7185,#f97316); animation-delay: -3s; }
+.shape-4 { width: 160px; height: 160px; right:20%; bottom:10%; background: linear-gradient(135deg,#a78bfa,#60a5fa); animation-delay: -7s; }
+
+/* ---------- Animations ---------- */
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-18px) rotate(8deg) scale(1.03); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes glow {
+  to { box-shadow: 0 0 20px rgba(99,102,241,0.35); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* small helpers */
+.fade-in { animation: fadeIn .45s ease-out both; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.slide-up { animation: slideUp .45s cubic-bezier(.2,.9,.2,1) both; }
+.glow { animation: glow 2s infinite alternate; }
+
+/* ---------- Skill sliders ---------- */
+.ios-slider { height: 12px; display:block; }
+.slider-track { border-radius:9999px; overflow:hidden; }
+.slider-fill { height:100%; border-radius:9999px; transition: width .9s cubic-bezier(.2,.9,.2,1); }
+
+/* progress colors: using gradients inline in HTML for variety */
+
+/* ---------- Certificate thumbnails overlay ---------- */
+.group-thumb .overlay { position:absolute; inset:0; background:rgba(0,0,0,0); transition: all .25s; display:flex; align-items:center; justify-content:center; }
+.aspect-w-3.aspect-h-4 { position:relative; }
+.aspect-w-3 .overlay i { transform: scale(.9); opacity:0; transition: all .2s; }
+
+/* on hover */
+.group-thumb:hover .overlay { background: rgba(0,0,0,0.2); }
+.group-thumb:hover .overlay i { opacity:1; transform: scale(1); }
+
+/* ---------- Certificate modal images ---------- */
+#certificateImages img {
+  max-width: 100%;
+  height: auto;
+  display:block;
+  border-radius: .75rem;
+  object-fit: cover;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 768px) {
+  .glass-panel { padding: 1rem !important; }
+  .floating-shapes .shape { display:none; }
+}
+
+/* ---------- Modals centering tweak for small devices ---------- */
+@media (max-height: 600px) {
+  .fixed.inset-0 .min-h-screen { align-items:flex-start; padding-top: 2rem; }
+}
+
+/* ---------- Buttons & interaction touches ---------- */
+button:focus { outline: none; box-shadow: 0 0 0 4px rgba(99,102,241,0.08); border-radius: .75rem; }
+
+/* hover subtle transform helpers */
+.hover-scale { transition: transform .25s ease; }
+.hover-scale:hover { transform: translateY(-4px) scale(1.02); }
+
+/* ---------- small accessibility & utility ---------- */
+.sr-only {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px,1px,1px,1px);
+  white-space: nowrap;
+}
+
+/* ---------- Footer small print ---------- */
+footer p { font-size: .95rem; color: var(--muted); }
+
+/* ---------- Smooth scroll behavior (JS also enables) ---------- */
+html { scroll-behavior: smooth; }
+
+/* ---------- Tiny helper for hidden elements toggled by JS ---------- */
+.is-hidden { display: none !important; }
